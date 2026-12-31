@@ -83,7 +83,7 @@ def create_todo(
     return todo
 
 @mcp.tool
-def list_tools(status: 
+def list_todos(status: 
     Annotated[Status | None,"pending, completed, deleted or None to list all"] = None) -> list[Todo]:
     """List todos, newest first. Optionally filter by status. """
 
@@ -154,4 +154,4 @@ def todos_resource() -> list[dict]:
     return [todo.model_dump() for todo in todos]
 
 if __name__ == "__main__":
-    mcp.run()
+    mcp.run(transport="http",host="127.0.0.1",port=8080)
